@@ -15,8 +15,8 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Macy's Product API](#macys-product-api) | `/v2/macys/product` | 1 | Read a Macy's product from its URL or numeric id. |
-| [Macy's Search API](#macys-search-api) | `/v2/macys/search` | 1 | Search Macy's by keyword or a macys.com URL. |
+| [Macy's Product API](#macys-product-api) | `/v2/macys/product` | 100 | Read a Macy's product from its URL or numeric id. |
+| [Macy's Search API](#macys-search-api) | `/v2/macys/search` | 100 | Search Macy's by keyword or a macys.com URL. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read a Macy's product from its URL or numeric id.
 
-`GET | POST https://api.piloterr.com/v2/macys/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/macys/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -179,7 +179,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Macy's by keyword or a macys.com URL.
 
-`GET | POST https://api.piloterr.com/v2/macys/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/macys/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -352,7 +352,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/macys/product` **1**, `/v2/macys/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/macys/product` **100**, `/v2/macys/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Macy's API return?
 
