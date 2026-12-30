@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php product.php
 
 $params = http_build_query([
-    'query' => 'https://www.macys.com/shop/product/cupshe-womens-off-the-shoulder-lace-trim-a-line-midi-dress?ID=28944131',
+    'query' => 'https://www.macys.com/shop/product/levis-mens-extra-baggy-jeans?ID=23737111',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/macys/product?' . $params);

@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Macy's Scraper API by Piloterr – scrape Macy's data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=macys-scraper"><img src="images/banner.png" alt="Macy's Scraper API by Piloterr – scrape Macy's data as JSON" width="100%"></a>
 </p>
 
 # Macy's Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=macys-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Macy's Scraper API** lets you extract public data from Macy's as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Macy's Product API** — Read a Macy's product from its URL or numeric id.
-- **Macy's Search API** — Search Macy's by keyword or a macys.com URL.
+- **Macy's Product API** — Get a Macy's product from its URL or numeric id: title, brand, selling price, original price, images, colors and size stock.
+- **Macy's Search API** — Search Macy's by keyword or macys.com URL and get product cards with brand, color, selling price, original price and link.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Macy's Product API](#macys-product-api) | `/v2/macys/product` | 100 | Read a Macy's product from its URL or numeric id. |
-| [Macy's Search API](#macys-search-api) | `/v2/macys/search` | 100 | Search Macy's by keyword or a macys.com URL. |
+| [Macy's Product API](#macys-product-api) | `/v2/macys/product` | 100 | Get a Macy's product from its URL or numeric id |
+| [Macy's Search API](#macys-search-api) | `/v2/macys/search` | 100 | Search Macy's by keyword or macys.com URL and get product cards with brand, color, selling price, original price and link. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=macys-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Macy's Product API
 
-Read a Macy's product from its URL or numeric id.
+Get a Macy's product from its URL or numeric id: title, brand, selling price, original price, images, colors and size stock.
 
 `GET | POST https://api.piloterr.com/v2/macys/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -69,7 +69,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/macys/product",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.macys.com/shop/product/cupshe-womens-off-the-shoulder-lace-trim-a-line-midi-dress?ID=28944131",
+        "query": "https://www.macys.com/shop/product/levis-mens-extra-baggy-jeans?ID=23737111",
     },
     timeout=120,
 )
@@ -100,7 +100,7 @@ type MacySProduct = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.macys.com/shop/product/cupshe-womens-off-the-shoulder-lace-trim-a-line-midi-dress?ID=28944131",
+  "query": "https://www.macys.com/shop/product/levis-mens-extra-baggy-jeans?ID=23737111",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/macys/product?${params}`, {
@@ -121,7 +121,7 @@ POST https://api.piloterr.com/v2/macys/product
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.macys.com/shop/product/cupshe-womens-off-the-shoulder-lace-trim-a-line-midi-dress?ID=28944131"}
+{"query": "https://www.macys.com/shop/product/levis-mens-extra-baggy-jeans?ID=23737111"}
 ```
 </details>
 
@@ -161,23 +161,23 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `brand` | string |  |
-| `color` | string |  |
-| `price` | number |  |
-| `sizes[]` | object[] |  |
+| `id` | string | Macy's product id. |
+| `url` | string | URL of the product page. |
+| `brand` | string | Brand of the product. |
+| `color` | string | Color name, or several names separated by commas. |
+| `price` | number | Selling price in the page currency. |
+| `sizes[]` | object[] | Sizes, each with size and in_stock. |
 | `sizes[].size` | string |  |
 | `sizes[].in_stock` | boolean |  |
-| `title` | string |  |
-| `images` | string[] |  |
-| `currency` | string |  |
-| `price_display` | string |  |
-| `compare_at_price` | number |  |
+| `title` | string | Name of the product. |
+| `images` | string[] | Image URLs of the product. |
+| `currency` | string | ISO currency code, usually USD. |
+| `price_display` | string | Selling price formatted with its currency. |
+| `compare_at_price` | number | Higher struck-through price, or null when none is shown. |
 
 ## Macy's Search API
 
-Search Macy's by keyword or a macys.com URL.
+Search Macy's by keyword or macys.com URL and get product cards with brand, color, selling price, original price and link.
 
 `GET | POST https://api.piloterr.com/v2/macys/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -200,7 +200,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/macys/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "jeans",
+        "query": "red dress",
     },
     timeout=120,
 )
@@ -235,7 +235,7 @@ type MacySSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "jeans",
+  "query": "red dress",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/macys/search?${params}`, {
@@ -256,7 +256,7 @@ POST https://api.piloterr.com/v2/macys/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "jeans"}
+{"query": "red dress"}
 ```
 </details>
 
@@ -293,7 +293,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Product cards, each with title, brand, url, image, id, color, price, price_display, compare_at_price and currency. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].brand` | string |  |
@@ -303,7 +303,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].title` | string |  |
 | `results[].price_display` | string |  |
 | `results[].compare_at_price` | number |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next (URL of the following page or null). |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -337,7 +337,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Macy's plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Macy's plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=macys-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -353,7 +353,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/macys/product` **100**, `/v2/macys/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/macys/product` **100**, `/v2/macys/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=macys-scraper) for plans.
 
 ### What data does the Macy's API return?
 
@@ -400,20 +400,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=macys-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=macys-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=macys-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=macys-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Macy's is a trademark of its respective owner. This repository is not affiliated with or endorsed by Macy's. Examples are released under the MIT license.</sub>

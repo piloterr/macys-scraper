@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.macys.com/shop/product/cupshe-womens-off-the-shoulder-lace-trim-a-line-midi-dress?ID=28944131");
+    "query=" + Uri.EscapeDataString("https://www.macys.com/shop/product/levis-mens-extra-baggy-jeans?ID=23737111");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/macys/product?" + query);
 var body = await response.Content.ReadAsStringAsync();

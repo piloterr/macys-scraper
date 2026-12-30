@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/macys/product")
-uri.query = URI.encode_www_form('query' => 'https://www.macys.com/shop/product/cupshe-womens-off-the-shoulder-lace-trim-a-line-midi-dress?ID=28944131')
+uri.query = URI.encode_www_form('query' => 'https://www.macys.com/shop/product/levis-mens-extra-baggy-jeans?ID=23737111')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

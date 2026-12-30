@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node product.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.macys.com/shop/product/cupshe-womens-off-the-shoulder-lace-trim-a-line-midi-dress?ID=28944131",
+  "query": "https://www.macys.com/shop/product/levis-mens-extra-baggy-jeans?ID=23737111",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/macys/product?${params}`, {
